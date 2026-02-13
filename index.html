@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClassroomColor - Психология цвета и СанПиН</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f2f5;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 2.5rem 0;
+            border-bottom: 5px solid #f39c12;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1rem;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            background-color: #f39c12;
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .logo h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: white;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            max-width: 800px;
+            opacity: 0.95;
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: #2c3e50;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        .nav-links a {
+            display: block;
+            padding: 1.2rem 1.5rem;
+            text-decoration: none;
+            color: #ecf0f1;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            background-color: #f39c12;
+            color: white;
+        }
+        
+        .nav-links a.active {
+            background-color: #f39c12;
+            color: white;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: white;
+            cursor: pointer;
+        }
+        
+        /* Main Content */
+        main {
+            padding: 3rem 0;
+        }
+        
+        section {
+            margin-bottom: 3rem;
+            background-color: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border-top: 5px solid #f39c12;
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #ecf0f1;
+        }
+        
+        .section-icon {
+            width: 60px;
+            height: 60px;
+            background-color: #f39c12;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1.5rem;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 5px 10px rgba(243, 156, 18, 0.3);
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            color: #1e3c72;
+            font-weight: 700;
+        }
+        
+        /* Info Cards */
+        .info-card {
+            background-color: #f8fafc;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 5px solid #f39c12;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+        }
+        
+        .info-title {
+            font-size: 1.3rem;
+            color: #1e3c72;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-title i {
+            color: #f39c12;
+            width: 25px;
+        }
+        
+        /* Infographic Styles */
+        .infographic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .infographic-item {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            border-radius: 20px;
+            padding: 1.8rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid #eef2f6;
+            transition: transform 0.3s ease;
+        }
+        
+        .infographic-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .infographic-icon {
+            width: 80px;
+            height: 80px;
+            background-color: #f39c12;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-size: 2rem;
+            box-shadow: 0 10px 20px rgba(243, 156, 18, 0.2);
+        }
+        
+        .infographic-icon.blue {
+            background-color: #3498db;
+        }
+        
+        .infographic-icon.green {
+            background-color: #27ae60;
+        }
+        
+        .infographic-icon.purple {
+            background-color: #9b59b6;
+        }
+        
+        .infographic-icon.orange {
+            background-color: #e67e22;
+        }
+        
+        .infographic-icon.teal {
+            background-color: #1abc9c;
+        }
+        
+        /* Color Characteristics */
+        .characteristics-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .characteristic-item {
+            background-color: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 5px solid #f39c12;
+        }
+        
+        .characteristic-item.ton {
+            border-left-color: #e74c3c;
+        }
+        
+        .characteristic-item.saturation {
+            border-left-color: #3498db;
+        }
+        
+        .characteristic-item.brightness {
+            border-left-color: #9b59b6;
+        }
+        
+        .char-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: #1e3c72;
+        }
+        
+        /* Temperature Cards */
+        .temperature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .temperature-card {
+            background-color: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 5px solid #f39c12;
+        }
+        
+        /* Age Perception */
+        .perception-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .perception-item {
+            background-color: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 5px solid #f39c12;
+        }
+        
+        .color-palette {
+            display: flex;
+            margin: 1rem 0 0.5rem;
+            height: 30px;
+            border-radius: 6px;
+            overflow: hidden;
+            max-width: 300px;
+        }
+        
+        .color-swatch {
+            flex: 1;
+        }
+        
+        /* Classroom Scheme */
+        .classroom-scheme {
+            background-color: #f0f7fc;
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 2px dashed #3498db;
+        }
+        
+        .scheme-title {
+            text-align: center;
+            color: #1e3c72;
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .scheme-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .student-zones {
+            background-color: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .zone-item {
+            padding: 1rem;
+            margin-bottom: 0.8rem;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .zone-item i {
+            width: 24px;
+            font-size: 1.1rem;
+        }
+        
+        .zone-hearing {
+            background-color: #fff3e0;
+            border-left: 4px solid #f39c12;
+        }
+        
+        .zone-vision {
+            background-color: #e8f0fe;
+            border-left: 4px solid #3498db;
+        }
+        
+        .zone-sick {
+            background-color: #e8f5e9;
+            border-left: 4px solid #27ae60;
+        }
+        
+        .board-area {
+            background-color: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .board {
+            background-color: #2c3e50;
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            position: relative;
+        }
+        
+        .board::after {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 5px;
+            background: linear-gradient(90deg, transparent, #f39c12, transparent);
+        }
+        
+        .spotlight {
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 0.8rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .equipment {
+            background-color: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .equipment-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 1rem;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        .equipment-item:last-child {
+            border-bottom: none;
+        }
+        
+        .thermometer {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background-color: #f0f7fc;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+        
+        .entrance {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background-color: #e8f5e9;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            border: 2px solid #27ae60;
+        }
+        
+        /* SanPin Tables */
+        .sanpin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .sanpin-table th {
+            background-color: #1e3c72;
+            color: white;
+            padding: 1rem;
+            text-align: left;
+        }
+        
+        .sanpin-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        .sanpin-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .sanpin-table tr:hover {
+            background-color: #f8fafc;
+        }
+        
+        /* Color Cards */
+        .color-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .color-item {
+            padding: 1rem;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        .age-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .age-card {
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #ecf0f1;
+        }
+        
+        .age-header {
+            padding: 1rem 1.5rem;
+            color: white;
+        }
+        
+        .age-header.junior {
+            background-color: #e67e22;
+        }
+        
+        .age-header.middle {
+            background-color: #3498db;
+        }
+        
+        .age-header.senior {
+            background-color: #2c3e50;
+        }
+        
+        .age-content {
+            padding: 1.5rem;
+            background-color: #f8fafc;
+        }
+        
+        /* Quiz Styles */
+        .quiz-section {
+            background-color: #f8fafc;
+        }
+        
+        .quiz-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .quiz-progress {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 2rem;
+        }
+        
+        .progress-dot {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #ecf0f1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #7f8c8d;
+        }
+        
+        .progress-dot.active {
+            background-color: #f39c12;
+            color: white;
+        }
+        
+        .progress-dot.completed {
+            background-color: #27ae60;
+            color: white;
+        }
+        
+        .quiz-question {
+            background-color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .question-text {
+            font-size: 1.3rem;
+            color: #1e3c72;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .quiz-option {
+            padding: 1rem 1.5rem;
+            border: 2px solid #ecf0f1;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .quiz-option:hover:not(.disabled) {
+            background-color: #f0f7fc;
+            border-color: #3498db;
+        }
+        
+        .quiz-option.correct {
+            background-color: #d4edda;
+            border-color: #27ae60;
+            color: #155724;
+        }
+        
+        .quiz-option.incorrect {
+            background-color: #f8d7da;
+            border-color: #e74c3c;
+            color: #721c24;
+        }
+        
+        .quiz-option.disabled {
+            pointer-events: none;
+            opacity: 0.8;
+        }
+        
+        .option-marker {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            border: 2px solid currentColor;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+        
+        .feedback-message {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            display: none;
+        }
+        
+        .feedback-message.show {
+            display: block;
+        }
+        
+        .feedback-correct {
+            background-color: #d4edda;
+            border: 1px solid #27ae60;
+            color: #155724;
+        }
+        
+        .feedback-incorrect {
+            background-color: #f8d7da;
+            border: 1px solid #e74c3c;
+            color: #721c24;
+        }
+        
+        .quiz-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+        }
+        
+        .quiz-btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .quiz-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .quiz-btn-primary {
+            background-color: #f39c12;
+            color: white;
+        }
+        
+        .quiz-btn-primary:hover:not(:disabled) {
+            background-color: #e67e22;
+        }
+        
+        .quiz-btn-secondary {
+            background-color: #ecf0f1;
+            color: #2c3e50;
+        }
+        
+        .quiz-btn-secondary:hover:not(:disabled) {
+            background-color: #bdc3c7;
+        }
+        
+        .quiz-result {
+            text-align: center;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .result-score {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #f39c12;
+            margin-bottom: 1rem;
+        }
+        
+        .result-message {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .restart-btn {
+            background-color: #f39c12;
+            color: white;
+            padding: 1rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .restart-btn:hover {
+            background-color: #e67e22;
+            transform: translateY(-2px);
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: #2c3e50;
+                flex-direction: column;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .scheme-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .logo h1 {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: 1.5rem;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .section-icon {
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-palette"></i>
+                <h1>ClassroomColor</h1>
+            </div>
+            <p class="tagline">Психология цвета и нормы СанПиН в оформлении школьных помещений</p>
+        </div>
+    </header>
+    
+    <nav>
+        <div class="container nav-container">
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#psychology" class="active">Психология цвета</a></li>
+                <li><a href="#characteristics">Характеристики цвета</a></li>
+                <li><a href="#temperature">Теплота цвета</a></li>
+                <li><a href="#perception">Восприятие цвета</a></li>
+                <li><a href="#strategy">Возрастная стратегия</a></li>
+                <li><a href="#sanpin">Нормы СанПиН</a></li>
+                <li><a href="#scheme">Схема кабинета</a></li>
+                <li><a href="#quiz">Тест</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <main class="container">
+        <!-- Psychology -->
+        <section id="psychology">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h2 class="section-title">Психология цвета в образовательной среде</h2>
+            </div>
+            
+            <p>Психология цвета изучает воздействие цветов на эмоции, поведение и психическое состояние человека. В образовательной среде цветовое оформление напрямую влияет на концентрацию, мотивацию и эмоциональное состояние учащихся. Правильно подобранная цветовая гамма способна снизить визуальное утомление, повысить уровень концентрации внимания и создать ощущение комфорта и безопасности.</p>
+            
+            <p>Исторически сложившееся представление о школе как о строгом и аскетичном пространстве с белыми стенами и темно-зелеными панелями сегодня считается устаревшим. Воспитание гармонично развитой личности требует создания среды, которая не угнетает, а вдохновляет, не утомляет, а способствует концентрации и творчеству.</p>
+            
+            <div class="infographic-grid">
+                <div class="infographic-item">
+                    <div class="infographic-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3>Теплые тона</h3>
+                    <p>Активизируют организм, стимулируют кровообращение, вызывают ощущение тепла и энергии. Идеальны для творческих зон.</p>
+                </div>
+                
+                <div class="infographic-item">
+                    <div class="infographic-icon blue">
+                        <i class="fas fa-water"></i>
+                    </div>
+                    <h3>Холодные тона</h3>
+                    <p>Успокаивают, снижают давление, способствуют концентрации. Оптимальны для кабинетов с умственной работой.</p>
+                </div>
+                
+                <div class="infographic-item">
+                    <div class="infographic-icon green">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Зеленые оттенки</h3>
+                    <p>Гармонизируют, снижают стресс и утомление глаз. Способствуют длительной умственной работе.</p>
+                </div>
+                
+                <div class="infographic-item">
+                    <div class="infographic-icon purple">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3>Нейтральные тона</h3>
+                    <p>Служат фоном, создают ощущение чистоты и стабильности, балансируют активные цвета.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Color Characteristics -->
+        <section id="characteristics">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-sliders-h"></i>
+                </div>
+                <h2 class="section-title">Основные характеристики цвета</h2>
+            </div>
+            
+            <p>Цвет состоит из трех основных компонентов: тон, насыщенность и яркость. Тон определяет качество цвета (красный, синий, желтый). Насыщенность описывает чистоту и интенсивность цвета. Яркость показывает уровень близости цвета к белому или чёрному.</p>
+            
+            <div class="characteristics-list">
+                <div class="characteristic-item ton">
+                    <h3 class="char-title">Тон (Оттенок)</h3>
+                    <p>Качество цвета, определяющееся длиной световой волны. Позволяет отличать один цвет от другого (красный, синий, желтый). Это основная характеристика, которая напрямую ассоциируется с эмоциональным откликом.</p>
+                </div>
+                
+                <div class="characteristic-item saturation">
+                    <h3 class="char-title">Насыщенность</h3>
+                    <p>Степень отличия цвета от серого того же уровня яркости. Высокая насыщенность вызывает более интенсивные, иногда возбуждающие реакции. Низкая насыщенность действует успокаивающе, не привлекая излишнего внимания.</p>
+                </div>
+                
+                <div class="characteristic-item brightness">
+                    <h3 class="char-title">Яркость</h3>
+                    <p>Уровень близости цвета к белому или чёрному. Высокая яркость (светлые тона) способствует ощущению простора, чистоты. Низкая яркость (темные тона) может «съедать» пространство, создавать ощущение тяжести, но в акцентах — концентрировать внимание.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Color Temperature -->
+        <section id="temperature">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-thermometer-half"></i>
+                </div>
+                <h2 class="section-title">Теплота цвета</h2>
+            </div>
+            
+            <p>Мы воспринимаем цвета через их противопоставление друг другу. Контраст проявляется в противопоставлении тёплых и холодных оттенков. Теплота цвета в большей степени связана с нашими субъективными ощущениями, поэтому она относительна.</p>
+            
+            <div class="temperature-list">
+                <div class="temperature-card">
+                    <h3 class="char-title">Теплые цвета (красный, оранжевый, желтый)</h3>
+                    <p><strong>Физиология:</strong> Активизируют организм: увеличивают мышечное напряжение, стимулируют кровообращение. Длительное воздействие может привести к перевозбуждению.</p>
+                    <p><strong>Эмоции и психика:</strong> Вызывают ощущения тепла, энергии, бодрости. Идеальны для творческих зон, стимуляции дискуссий, но в качестве основного фона требуют дозированного применения.</p>
+                </div>
+                
+                <div class="temperature-card">
+                    <h3 class="char-title">Холодные цвета (синий, голубой, зеленый, фиолетовый)</h3>
+                    <p><strong>Физиология:</strong> Успокаивают: снижают давление, частоту пульса, снимают мышечное напряжение. Способствуют концентрации.</p>
+                    <p><strong>Эмоции и психика:</strong> Ассоциируются с прохладой, спокойствием, сосредоточенностью. Синий и его оттенки оптимальны для кабинетов с умственной работой.</p>
+                </div>
+                
+                <div class="temperature-card">
+                    <h3 class="char-title">Нейтральные цвета (белый, серый, бежевый, коричневый)</h3>
+                    <p><strong>Физиология:</strong> Не оказывают выраженного физиологического воздействия, служат фоном.</p>
+                    <p><strong>Эмоции и психика:</strong> Создают ощущение чистоты, стабильности, нейтральности. Их роль — балансировать и смягчать воздействие активных цветов.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Color Perception -->
+        <section id="perception">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-child"></i>
+                </div>
+                <h2 class="section-title">Особенности восприятия цвета в детском возрасте</h2>
+            </div>
+            
+            <p>Цветовые предпочтения детей и подростков тесно связаны с возрастными этапами развития. Это позволяет говорить о возрастно-ориентированной палитре для разных школьных ступеней.</p>
+            
+            <div class="perception-list">
+                <div class="perception-item">
+                    <h3 class="char-title">4–10 лет</h3>
+                    <p>Предпочтение ярких, теплых тонов (красный, пурпурный, розовый), что связано с погруженностью в мир фантазии.</p>
+                    <div class="color-palette">
+                        <div class="color-swatch" style="background-color: #E9967A;"></div>
+                        <div class="color-swatch" style="background-color: #DA70D6;"></div>
+                        <div class="color-swatch" style="background-color: #FFB6C1;"></div>
+                        <div class="color-swatch" style="background-color: #FFD700;"></div>
+                    </div>
+                </div>
+                
+                <div class="perception-item">
+                    <h3 class="char-title">11–12 лет</h3>
+                    <p>Интерес смещается к зеленому, желтому, красному — период активного чувственного восприятия мира.</p>
+                    <div class="color-palette">
+                        <div class="color-swatch" style="background-color: #98FB98;"></div>
+                        <div class="color-swatch" style="background-color: #FFD700;"></div>
+                        <div class="color-swatch" style="background-color: #FF6347;"></div>
+                        <div class="color-swatch" style="background-color: #87CEEB;"></div>
+                    </div>
+                </div>
+                
+                <div class="perception-item">
+                    <h3 class="char-title">13–16 лет</h3>
+                    <p>Доминирование синего, ультрамарина, оранжевого — развитие рационального мышления и самосознания.</p>
+                    <div class="color-palette">
+                        <div class="color-swatch" style="background-color: #4169E1;"></div>
+                        <div class="color-swatch" style="background-color: #1E90FF;"></div>
+                        <div class="color-swatch" style="background-color: #FFA500;"></div>
+                        <div class="color-swatch" style="background-color: #32CD32;"></div>
+                    </div>
+                </div>
+                
+                <div class="perception-item">
+                    <h3 class="char-title">17–19 лет</h3>
+                    <p>Предпочтение красно-оранжевых тонов как символа целенаправленного восприятия мира.</p>
+                    <div class="color-palette">
+                        <div class="color-swatch" style="background-color: #FF4500;"></div>
+                        <div class="color-swatch" style="background-color: #FF8C00;"></div>
+                        <div class="color-swatch" style="background-color: #8B0000;"></div>
+                        <div class="color-swatch" style="background-color: #2F4F4F;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Age Strategy -->
+        <section id="strategy">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h2 class="section-title">Цветовая стратегия по возрастным группам</h2>
+            </div>
+            
+            <p>При выборе цвета школьного кабинета, цвет должен соответствовать возрасту учащихся и функции помещения. От теплых, стимулирующих тонов в начальной школе логичен переход к более сдержанным оттенкам в средней и старшей школе.</p>
+            
+            <div class="age-list">
+                <div class="age-card">
+                    <div class="age-header junior">
+                        <h3>Младшие школьники (1-4 классы, 7-10 лет)</h3>
+                    </div>
+                    <div class="age-content">
+                        <p><strong>Психологическая особенность:</strong> Высокая эмоциональность, подвижность, потребность в безопасности. Восприятие мира яркое, образное.</p>
+                        <p><strong>Основной цвет стен:</strong> Тёплый желтый, персиковый, светло-оранжевый, сочный зелёный.</p>
+                        <div class="color-palette">
+                            <div class="color-swatch" style="background-color: #FFE082;"></div>
+                            <div class="color-swatch" style="background-color: #FFCC80;"></div>
+                            <div class="color-swatch" style="background-color: #A5D6A7;"></div>
+                            <div class="color-swatch" style="background-color: #80CBC4;"></div>
+                        </div>
+                        <p><strong>Влияние на состояние:</strong> Создаёт ощущение защищённости, радости, стимулирует коммуникацию, помогает адаптироваться к школе.</p>
+                    </div>
+                </div>
+                
+                <div class="age-card">
+                    <div class="age-header middle">
+                        <h3>Средние школьники (5-9 классы, 11-15 лет)</h3>
+                    </div>
+                    <div class="age-content">
+                        <p><strong>Психологическая особенность:</strong> Гормональная перестройка, эмоциональная нестабильность, потребность в самовыражении.</p>
+                        <p><strong>Основной цвет стен:</strong> Спокойные зелёные, приглушённые синие, нейтральные тёплые серые.</p>
+                        <div class="color-palette">
+                            <div class="color-swatch" style="background-color: #81C784;"></div>
+                            <div class="color-swatch" style="background-color: #64B5F6;"></div>
+                            <div class="color-swatch" style="background-color: #B0BEC5;"></div>
+                            <div class="color-swatch" style="background-color: #FFB74D;"></div>
+                        </div>
+                        <p><strong>Влияние на состояние:</strong> Снижает напряжение, помогает сконцентрироваться, предотвращает эмоциональное "остывание".</p>
+                    </div>
+                </div>
+                
+                <div class="age-card">
+                    <div class="age-header senior">
+                        <h3>Старшие школьники (10-11 классы, 16-18 лет)</h3>
+                    </div>
+                    <div class="age-content">
+                        <p><strong>Психологическая особенность:</strong> Рациональное мышление, самосознание, высокие интеллектуальные нагрузки.</p>
+                        <p><strong>Основной цвет стен:</strong> Глубокий синий, шалфейный зелёный, виноградный, тёплый серый.</p>
+                        <div class="color-palette">
+                            <div class="color-swatch" style="background-color: #3949AB;"></div>
+                            <div class="color-swatch" style="background-color: #66BB6A;"></div>
+                            <div class="color-swatch" style="background-color: #9575CD;"></div>
+                            <div class="color-swatch" style="background-color: #78909C;"></div>
+                        </div>
+                        <p><strong>Влияние на состояние:</strong> Способствует интеллектуальной работе, создает атмосферу серьёзности и уважения.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SanPin Main -->
+        <section id="sanpin">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-clipboard-check"></i>
+                </div>
+                <h2 class="section-title">Нормы СанПиН для учебных кабинетов</h2>
+            </div>
+            
+            <p>Согласно СанПиН, для рационального использования искусственного света и равномерного освещения необходимо использовать отделочные материалы и краски, создающие матовую поверхность с определенными коэффициентами отражения.</p>
+            
+            <table class="sanpin-table">
+                <tr>
+                    <th>Поверхность</th>
+                    <th>Коэффициент отражения</th>
+                    <th>Рекомендуемые цвета</th>
+                </tr>
+                <tr>
+                    <td>Потолок</td>
+                    <td>0.7 - 0.9</td>
+                    <td>Белый</td>
+                </tr>
+                <tr>
+                    <td>Стены</td>
+                    <td>0.5 - 0.7</td>
+                    <td>Светлые тона желтого, бежевого, розового, зеленого, голубого</td>
+                </tr>
+                <tr>
+                    <td>Пол</td>
+                    <td>0.4 - 0.5</td>
+                    <td>Светлые тона дерева, серый</td>
+                </tr>
+                <tr>
+                    <td>Мебель и парты</td>
+                    <td>0.45</td>
+                    <td>Цвет натурального дерева, светло-зеленый</td>
+                </tr>
+                <tr>
+                    <td>Классные доски</td>
+                    <td>0.1 - 0.2</td>
+                    <td>Темно-зеленый, темно-коричневый</td>
+                </tr>
+            </table>
+            
+            <div class="color-list">
+                <div class="color-item" style="background-color: #ffffff; color: #333; border: 2px solid #ddd;">Потолки - белый</div>
+                <div class="color-item" style="background-color: #fff9e6; color: #333;">Стены - светло-желтый</div>
+                <div class="color-item" style="background-color: #f5f0e6; color: #333;">Стены - бежевый</div>
+                <div class="color-item" style="background-color: #fff0f0; color: #333;">Стены - светло-розовый</div>
+                <div class="color-item" style="background-color: #e8f0e8; color: #333;">Стены - светло-зеленый</div>
+                <div class="color-item" style="background-color: #e8f0ff; color: #333;">Стены - голубой</div>
+                <div class="color-item" style="background-color: #8b6b4d; color: white;">Мебель - натуральное дерево</div>
+                <div class="color-item" style="background-color: #2c5e2c; color: white;">Доски - темно-зеленый</div>
+                <div class="color-item" style="background-color: #5d3a1a; color: white;">Доски - темно-коричневый</div>
+                <div class="color-item" style="background-color: #ffffff; color: #333; border: 2px solid #ddd;">Двери, окна - белый</div>
+            </div>
+        </section>
+        
+        <!-- Classroom Scheme -->
+        <section id="scheme">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-school"></i>
+                </div>
+                <h2 class="section-title">Схема учебного кабинета по СанПиН</h2>
+            </div>
+            
+            <div class="classroom-scheme">
+                <h3 class="scheme-title">Планировка учебного кабинета</h3>
+                
+                <div class="scheme-grid">
+                    <div class="student-zones">
+                        <h4 style="margin-bottom: 1rem; color: #1e3c72;">Расположение учащихся</h4>
+                        
+                        <div class="zone-item zone-hearing">
+                            <i class="fas fa-deaf" style="color: #f39c12;"></i>
+                            <div>
+                                <strong>Места для учащихся с нарушением слуха</strong>
+                                <div style="font-size: 0.85rem;">Первые парты в первом ряду</div>
+                            </div>
+                        </div>
+                        
+                        <div class="zone-item zone-vision">
+                            <i class="fas fa-eye" style="color: #3498db;"></i>
+                            <div>
+                                <strong>Места для школьников с нарушением зрения</strong>
+                                <div style="font-size: 0.85rem;">Первые парты ближе к окну</div>
+                            </div>
+                        </div>
+                        
+                        <div class="zone-item zone-sick">
+                            <i class="fas fa-lungs" style="color: #27ae60;"></i>
+                            <div>
+                                <strong>Места для учеников, часто болеющих ОРЗ</strong>
+                                <div style="font-size: 0.85rem;">Вдали от окон и дверей</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="board-area">
+                        <div class="board">
+                            <i class="fas fa-chalkboard" style="margin-right: 10px;"></i>
+                            КЛАССНАЯ ДОСКА
+                        </div>
+                        
+                        <div class="spotlight">
+                            <i class="fas fa-lightbulb"></i>
+                            <span>Оборудована софитами для дополнительного освещения</span>
+                        </div>
+                        
+                        <div style="margin-top: 1rem; padding: 0.8rem; background-color: #f8fafc; border-radius: 8px;">
+                            <i class="fas fa-ruler" style="color: #f39c12;"></i> Расстояние до первой парты: не менее 2.4 м
+                        </div>
+                    </div>
+                    
+                    <div class="equipment">
+                        <h4 style="margin-bottom: 1rem; color: #1e3c72;">Оснащение кабинета</h4>
+                        
+                        <div class="equipment-item">
+                            <i class="fas fa-thermometer-half" style="color: #e74c3c; font-size: 1.3rem;"></i>
+                            <div>
+                                <strong>Кабинет оснащен бытовым термометром</strong>
+                                <div style="font-size: 0.85rem;">Норма температуры: 18-24°C</div>
+                            </div>
+                        </div>
+                        
+                        <div class="equipment-item">
+                            <i class="fas fa-wind" style="color: #3498db; font-size: 1.3rem;"></i>
+                            <div>
+                                <strong>Вентиляция</strong>
+                                <div style="font-size: 0.85rem;">Проветривание на переменах</div>
+                            </div>
+                        </div>
+                        
+                        <div class="equipment-item">
+                            <i class="fas fa-sun" style="color: #f39c12; font-size: 1.3rem;"></i>
+                            <div>
+                                <strong>Освещенность</strong>
+                                <div style="font-size: 0.85rem;">300-500 люкс на рабочих местах</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="entrance">
+                    <i class="fas fa-door-open" style="font-size: 1.5rem; color: #27ae60;"></i>
+                    <div>
+                        <strong>Вход в учебный кабинет</strong>
+                        <div style="font-size: 0.9rem;">Ширина проема не менее 0.8 м, открывание наружу</div>
+                    </div>
+                </div>
+                
+                <div class="thermometer">
+                    <i class="fas fa-thermometer-full" style="font-size: 2rem; color: #e74c3c;"></i>
+                    <div>
+                        <strong>Контроль температуры</strong>
+                        <div>Кабинет оснащен бытовым термометром. Норма: 18-24°C</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                <div class="info-card">
+                    <h3 style="color: #1e3c72; margin-bottom: 0.8rem;">Температурный режим</h3>
+                    <ul style="margin-left: 1.5rem;">
+                        <li>Классные помещения: 18-24°C</li>
+                        <li>Спортзал: 17-20°C</li>
+                        <li>Мастерские: 18-22°C</li>
+                        <li>Влажность воздуха: 40-60%</li>
+                    </ul>
+                </div>
+                
+                <div class="info-card">
+                    <h3 style="color: #1e3c72; margin-bottom: 0.8rem;">Требования к покрытиям</h3>
+                    <ul style="margin-left: 1.5rem;">
+                        <li>Матовые поверхности для предотвращения бликов</li>
+                        <li>Стены моющиеся, допускающие влажную уборку</li>
+                        <li>Полы без щелей, с нескользящим покрытием</li>
+                        <li>Материалы, разрешенные для детских учреждений</li>
+                    </ul>
+                </div>
+                
+                <div class="info-card">
+                    <h3 style="color: #1e3c72; margin-bottom: 0.8rem;">Организация рабочих мест</h3>
+                    <ul style="margin-left: 1.5rem;">
+                        <li>От доски до первой парты: не менее 240 см</li>
+                        <li>От доски до последней парты: не более 860 см</li>
+                        <li>Угол видимости доски: не менее 45°</li>
+                        <li>Проходы между рядами: не менее 60 см</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz" class="quiz-section">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+                <h2 class="section-title">Проверьте свои знания</h2>
+            </div>
+            
+            <div class="quiz-container" id="quiz-container">
+                <!-- Quiz will be injected here via JavaScript -->
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
+                <div>
+                    <h3 style="color: #f39c12; margin-bottom: 1rem;">ClassroomColor</h3>
+                    <p style="color: #ecf0f1;">Психология цвета и нормы СанПиН в оформлении школьных помещений для создания комфортной образовательной среды.</p>
+                </div>
+                
+                <div>
+                    <h3 style="color: #f39c12; margin-bottom: 1rem;">Разделы</h3>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 0.5rem;"><a href="#psychology" style="color: #ecf0f1; text-decoration: none;">Психология цвета</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#characteristics" style="color: #ecf0f1; text-decoration: none;">Характеристики цвета</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#temperature" style="color: #ecf0f1; text-decoration: none;">Теплота цвета</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#sanpin" style="color: #ecf0f1; text-decoration: none;">Нормы СанПиН</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#quiz" style="color: #ecf0f1; text-decoration: none;">Тест</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 style="color: #f39c12; margin-bottom: 1rem;">Документация</h3>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #ecf0f1; text-decoration: none;">СанПиН 2.4.2.2821-10</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #ecf0f1; text-decoration: none;">ГОСТы освещения</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="#" style="color: #ecf0f1; text-decoration: none;">Нормы цветового оформления</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="text-align: center; padding-top: 1.5rem; border-top: 1px solid #34495e; color: #bdc3c7;">
+                <p>© 2024 ClassroomColor. Информация основана на научных исследованиях в области психологии цвета и действующих нормах СанПиН.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Mobile menu
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+                }
+                document.querySelector('.nav-links').classList.remove('active');
+            });
+        });
+        
+        // Active nav on scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            sections.forEach(section => {
+                const top = section.offsetTop - 100;
+                const bottom = top + section.clientHeight;
+                if(window.scrollY >= top && window.scrollY < bottom) {
+                    const id = '#' + section.getAttribute('id');
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if(link.getAttribute('href') === id) link.classList.add('active');
+                    });
+                }
+            });
+        });
+
+        // Quiz Data
+        const quizData = [
+            {
+                question: "Что изучает психология цвета в контексте образовательной среды?",
+                options: [
+                    "Только эстетическое восприятие школьного интерьера",
+                    "Воздействие цветов на эмоции, поведение и психическое состояние учащихся",
+                    "Стоимость различных красок для оформления кабинетов"
+                ],
+                correct: 1
+            },
+            {
+                question: "Какие три основных компонента составляют характеристику цвета?",
+                options: [
+                    "Красный, синий, желтый",
+                    "Теплота, холодность, нейтральность",
+                    "Тон, насыщенность, яркость"
+                ],
+                correct: 2
+            },
+            {
+                question: "Как высокая насыщенность цвета влияет на психическое состояние?",
+                options: [
+                    "Всегда успокаивает",
+                    "Вызывает более интенсивные, иногда возбуждающие реакции",
+                    "Способствует засыпанию"
+                ],
+                correct: 1
+            },
+            {
+                question: "Какие цвета относятся к теплой гамме?",
+                options: [
+                    "Синий, голубой, фиолетовый",
+                    "Красный, оранжевый, желтый",
+                    "Серый, бежевый, коричневый"
+                ],
+                correct: 1
+            },
+            {
+                question: "Для учащихся какого возраста характерно предпочтение синего, ультрамарина и оранжевого цветов?",
+                options: [
+                    "4-10 лет",
+                    "11-12 лет",
+                    "13-16 лет"
+                ],
+                correct: 2
+            },
+            {
+                question: "Какой коэффициент отражения для стен учебных помещений устанавливает СанПиН?",
+                options: [
+                    "0,1 - 0,2",
+                    "0,7 - 0,9",
+                    "0,5 - 0,7"
+                ],
+                correct: 2
+            },
+            {
+                question: "Какие цвета классных досок рекомендует СанПиН как наиболее безопасные для зрения?",
+                options: [
+                    "Белый и светло-серый",
+                    "Темно-зеленый и темно-коричневый",
+                    "Ярко-синий и фиолетовый"
+                ],
+                correct: 1
+            },
+            {
+                question: "Где должны располагаться места для учащихся с нарушением слуха согласно схеме кабинета?",
+                options: [
+                    "Вдали от окон и дверей",
+                    "Первые парты в первом ряду",
+                    "В центре кабинета"
+                ],
+                correct: 1
+            },
+            {
+                question: "Какая температура воздуха должна поддерживаться в классных помещениях по нормам СанПиН?",
+                options: [
+                    "15-17°C",
+                    "18-24°C",
+                    "25-28°C"
+                ],
+                correct: 1
+            },
+            {
+                question: "Какой цвет рекомендуется для мебели и парт согласно СанПиН?",
+                options: [
+                    "Ярко-красный",
+                    "Черный глянцевый",
+                    "Цвет натурального дерева или светло-зеленый"
+                ],
+                correct: 2
+            }
+        ];
+
+        // Quiz state
+        let currentQuestion = 0;
+        let answers = new Array(quizData.length).fill(null);
+        let quizCompleted = false;
+
+        // DOM elements
+        const quizContainer = document.getElementById('quiz-container');
+
+        // Render quiz
+        function renderQuiz() {
+            if (quizCompleted) {
+                renderResults();
+                return;
+            }
+
+            const q = quizData[currentQuestion];
+            const isAnswered = answers[currentQuestion] !== null;
+            const selectedOption = answers[currentQuestion];
+
+            let html = `
+                <div class="quiz-header">
+                    <h3 style="color: #1e3c72;">Вопрос ${currentQuestion + 1} из ${quizData.length}</h3>
+                    <div class="quiz-progress">
+            `;
+
+            // Progress dots
+            for (let i = 0; i < quizData.length; i++) {
+                let dotClass = 'progress-dot';
+                if (i === currentQuestion) dotClass += ' active';
+                else if (answers[i] !== null) dotClass += ' completed';
+                html += `<div class="${dotClass}">${i + 1}</div>`;
+            }
+
+            html += `
+                    </div>
+                </div>
+                
+                <div class="quiz-question">
+                    <div class="question-text">${q.question}</div>
+                    <div class="quiz-options">
+            `;
+
+            // Options
+            q.options.forEach((option, index) => {
+                let optionClass = 'quiz-option';
+                let marker = String.fromCharCode(65 + index); // A, B, C
+                
+                if (isAnswered) {
+                    optionClass += ' disabled';
+                    if (index === q.correct) {
+                        optionClass += ' correct';
+                    }
+                    if (index === selectedOption && index !== q.correct) {
+                        optionClass += ' incorrect';
+                    }
+                }
+
+                html += `
+                    <div class="${optionClass}" onclick="selectOption(${index})">
+                        <span class="option-marker">${marker}</span>
+                        <span>${option}</span>
+                    </div>
+                `;
+            });
+
+            // Feedback message
+            if (isAnswered) {
+                const isCorrect = selectedOption === q.correct;
+                const correctAnswer = q.options[q.correct];
+                
+                html += `
+                    <div class="feedback-message show ${isCorrect ? 'feedback-correct' : 'feedback-incorrect'}">
+                        ${isCorrect ? 
+                            '<i class="fas fa-check-circle"></i> Правильно! Молодец!' : 
+                            `<i class="fas fa-times-circle"></i> Неправильно. Правильный ответ: ${correctAnswer}`
+                        }
+                    </div>
+                `;
+            }
+
+            html += `
+                    </div>
+                </div>
+                
+                <div class="quiz-navigation">
+                    <button class="quiz-btn quiz-btn-secondary" onclick="prevQuestion()" ${currentQuestion === 0 ? 'disabled' : ''}>
+                        <i class="fas fa-arrow-left"></i> Предыдущий
+                    </button>
+                    <button class="quiz-btn quiz-btn-primary" onclick="nextQuestion()" ${!isAnswered ? 'disabled' : ''}>
+                        ${currentQuestion === quizData.length - 1 ? 'Завершить' : 'Следующий'} 
+                        ${currentQuestion < quizData.length - 1 ? '<i class="fas fa-arrow-right"></i>' : ''}
+                    </button>
+                </div>
+            `;
+
+            quizContainer.innerHTML = html;
+        }
+
+        // Select option
+        window.selectOption = function(optionIndex) {
+            if (answers[currentQuestion] !== null) return;
+            
+            answers[currentQuestion] = optionIndex;
+            renderQuiz();
+        };
+
+        // Previous question
+        window.prevQuestion = function() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                renderQuiz();
+            }
+        };
+
+        // Next question
+        window.nextQuestion = function() {
+            if (answers[currentQuestion] === null) return;
+            
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                renderQuiz();
+            } else {
+                // Check if all questions are answered
+                const allAnswered = answers.every(a => a !== null);
+                if (allAnswered) {
+                    quizCompleted = true;
+                    renderQuiz();
+                }
+            }
+        };
+
+        // Render results
+        function renderResults() {
+            const correctCount = answers.filter((ans, idx) => ans === quizData[idx].correct).length;
+            const percentage = Math.round((correctCount / quizData.length) * 100);
+            
+            let message = '';
+            if (percentage === 100) message = 'Отлично! Вы усвоили весь материал!';
+            else if (percentage >= 80) message = 'Хорошо! Но есть над чем поработать.';
+            else if (percentage >= 60) message = 'Неплохо, но стоит повторить материал.';
+            else message = 'Рекомендуем еще раз изучить материалы сайта.';
+
+            let html = `
+                <div class="quiz-result">
+                    <h3 style="color: #1e3c72; margin-bottom: 1.5rem;">Тест завершен!</h3>
+                    <div class="result-score">${correctCount}/${quizData.length}</div>
+                    <div class="result-message">${message}</div>
+                    <div style="margin-bottom: 2rem;">
+                        <div style="width: 100%; background-color: #ecf0f1; height: 10px; border-radius: 5px;">
+                            <div style="width: ${percentage}%; background-color: #f39c12; height: 10px; border-radius: 5px;"></div>
+                        </div>
+                        <p style="margin-top: 0.5rem;">Правильных ответов: ${percentage}%</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 2rem; text-align: left; background-color: #f8fafc; padding: 1.5rem; border-radius: 10px;">
+                        <h4 style="margin-bottom: 1rem;">Разбор ошибок:</h4>
+            `;
+
+            // Show mistakes
+            answers.forEach((ans, idx) => {
+                if (ans !== quizData[idx].correct) {
+                    html += `
+                        <div style="margin-bottom: 1rem; padding: 0.8rem; border-left: 3px solid #e74c3c; background-color: #fef5f5;">
+                            <p><strong>Вопрос ${idx + 1}:</strong> ${quizData[idx].question}</p>
+                            <p><span style="color: #e74c3c;">✗ Ваш ответ:</span> ${quizData[idx].options[ans]}</p>
+                            <p><span style="color: #27ae60;">✓ Правильный ответ:</span> ${quizData[idx].options[quizData[idx].correct]}</p>
+                        </div>
+                    `;
+                }
+            });
+
+            html += `
+                    </div>
+                    
+                    <button class="restart-btn" onclick="restartQuiz()">
+                        <i class="fas fa-redo-alt"></i> Пройти заново
+                    </button>
+                </div>
+            `;
+
+            quizContainer.innerHTML = html;
+        }
+
+        // Restart quiz
+        window.restartQuiz = function() {
+            currentQuestion = 0;
+            answers = new Array(quizData.length).fill(null);
+            quizCompleted = false;
+            renderQuiz();
+        };
+
+        // Initialize quiz
+        renderQuiz();
+    </script>
+</body>
+</html>
